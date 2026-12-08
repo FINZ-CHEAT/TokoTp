@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINZ STORE - Top Up Semua Game</title>
+<style>
+  @property --a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  :root{ --rgb-tebal:3px; --rgb-cepat:3s; --rgb-on:1; }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#e9e9e9;color:#222;padding-bottom:20px}
+  .header{background:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  .top{display:flex;align-items:center;gap:10px}
+  .logo{width:44px;height:44px;background:linear-gradient(135deg,#ffb300,#ff6d00);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900}
+  .title{flex:1}.title b{font-size:16px}.title span{font-size:11px;color:#00c853;font-weight:700;display:block}
+  .rgb{font-size:11px;font-weight:800;padding:7px 12px;border-radius:20px;background:#111;color:#fff}
+  .search{margin-top:12px;background:#f1f1f1;border-radius:20px;padding:10px 14px;display:flex;gap:8px;color:#888;font-size:14px}
+  .search input{border:none;background:transparent;outline:none;width:100%;font-size:14px;color:#222}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+  .tab.active{background:#111;color:#fff}
+  .section{padding:0 16px}.sec-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}
+  .sec-head b{font-size:16px;border-left:4px solid #7b2ff7;padding-left:8px}
+  .count{font-size:11px;background:#fff;padding:5px 10px;border-radius:20px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;box-shadow:0 10px 20px rgba(0,0,0,0.12)}
+  body.mode-3d .card{transform:perspective(600px) rotateX(3deg) rotateY(-1deg)}
+  .card:active{transform:scale(0.98) !important}
+  .card.aktif{outline:3px solid #7b2ff7}
+  .card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:var(--rgb-tebal);background:conic-gradient(from var(--a), #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;opacity:var(--rgb-on);animation:puterSudut var(--rgb-cepat) linear infinite}
+  @keyframes puterSudut{from{--a:0deg}to{--a:360deg}}
+  .card-img{height:150px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px;position:relative;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:contain;display:block}
+  .terjual{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;z-index:4}
+  .card-body{padding:12px;border-top:1px solid #f0f0f0}.card-body b{font-size:14px}.card-body p{font-size:11px;color:#888;margin:4px 0 10px;line-height:1.4;min-height:30px}
+  .price-row{display:flex;justify-content:space-between;align-items:center}.price-row small{font-size:10px;color:#aaa;display:block}.price-row strong{color:#1565c0;font-size:15px}
+  .arrow{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7b2ff7,#ff00cc);color:#fff;display:flex;align-items:center;justify-content:center}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;font-size:13px;font-weight:700;z-index:200;display:none;white-space:nowrap}
+  /* HALAMAN DETAIL - BUAT SEMUA GAME! */
+  .detail{display:none;background:#1a1a2e;min-height:100vh;padding-bottom:20px}
+  .detail-top{background:#fff;padding:14px 16px 0;border-radius:0 0 20px 20px}.back{font-weight:800;cursor:pointer;font-size:14px}
+  .banner{height:180px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px}.banner img{width:100%;height:100%;object-fit:contain}
+  .rating{padding:10px 16px;font-size:12px;color:#aaa}.rating b{color:#222}
+  .form-box{background:#fff;margin:0 12px;border-radius:16px;padding:16px}.form-box label{font-weight:800;font-size:12px;display:block;margin-top:12px}
+  .form-box label:first-child{margin-top:0}
+  .row-id{display:flex;gap:8px;margin-top:8px}.row-id input{flex:1;padding:13px;border-radius:10px;border:1px solid #ddd;font-size:14px;outline:none}
+  .btn-cek{padding:13px 18px;background:linear-gradient(90deg,#7b2ff7,#ff00cc);color:#fff;font-weight:800;border:none;border-radius:10px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .wa-input{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:14px;outline:none;background:#f9f9f9}
+  .select-server{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:14px;outline:none;background:#fff}
+  .hint{font-size:11px;color:#888;margin-top:6px;line-height:1.5}
+  #hasil{margin-top:12px;display:none;border-radius:10px;padding:12px;font-size:13px}.loading{color:#7b2ff7;text-align:center;margin-top:10px;display:none;font-size:13px}
+  .nominal-box{background:#fff;margin:12px;border-radius:16px;padding:14px}.nominal-box h3{font-size:13px;margin-bottom:10px}
+  .nom-item{display:flex;justify-content:space-between;align-items:center;padding:13px 12px;border-radius:12px;border:2px solid #eee;margin-bottom:8px;cursor:pointer}
+  .nom-item.aktif{border-color:#7b2ff7;background:#f8f0ff}.nom-item b{font-size:14px}.nom-item small{font-size:12px;color:#888;text-decoration:line-through;display:block}
+  .nom-item .hrg{text-align:right}.nom-item .hrg strong{color:#1565c0;font-size:15px}
+  .hemat{font-size:10px;background:#e8f5e9;color:#2e7d32;padding:3px 7px;border-radius:20px;font-weight:700;display:inline-block;margin-top:3px}
+  .bayar-box{background:#fff;margin:12px;border-radius:16px;padding:14px}.bayar-box h3{font-size:13px;margin-bottom:10px}
+  .bayar-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pay{padding:11px;border-radius:12px;border:2px solid #eee;text-align:center;font-size:12px;font-weight:700;cursor:pointer}.pay.aktif{border-color:#2e7d32;background:#e8f5e9}
+  .ringkasan{margin:12px;background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;border-radius:16px;padding:16px}.ringkasan .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#ddd}.ringkasan .row b{color:#fff}
+  .ringkasan .total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff22}.ringkasan .total strong{color:#ffcc00;font-size:18px}
+  .no-admin{font-size:11px;color:#aaa;text-align:center;margin-top:8px}
+  .btn-beli{margin:12px;width:calc(100% - 24px);padding:15px;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;background:#9e9e9e;color:#fff}.btn-beli.aktif{background:linear-gradient(90deg,#7b2ff7,#ff00cc)}
+  .btn-cek-order{margin:0 12px 12px;width:calc(100% - 24px);padding:12px;border:1px solid #7b2ff7;background:#fff;color:#7b2ff7;border-radius:10px;font-weight:800;cursor:pointer}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:none;overflow-y:auto;padding:12px}.popup-card{background:#fff;border-radius:18px;max-width:420px;margin:0 auto;padding:18px}.popup-card h2{text-align:center;font-size:20px}
+  .order-box{text-align:center;background:#fff3cd;padding:10px;border-radius:10px;margin:12px 0;font-weight:800}.timer{text-align:center;color:#d50000;font-weight:800;font-size:14px}
+  .status{text-align:center;margin:8px 0}.status span{background:#ffe0e0;color:#d50000;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800}.status span.lunas{background:#d4edda;color:#155724}.status span.menunggu{background:#fff3cd;color:#856404}
+  .detail-order{font-size:13px;line-height:1.9;margin:10px 0}.detail-order .row{display:flex;justify-content:space-between}.detail-order .total{font-size:15px;font-weight:800;color:#d50000}
+  .qris-box{border:1px dashed #ccc;border-radius:12px;padding:14px;text-align:center;margin:12px 0}.qris-box img{width:220px;height:220px;object-fit:contain}
+  .manual{background:#e3f2fd;border-radius:10px;padding:12px;text-align:center;font-size:13px;margin-bottom:12px}.manual b{font-size:18px}
+  .upload-box{border:2px solid #00c853;border-radius:12px;padding:12px;background:#f0fff4;margin-bottom:12px}.upload-box b{font-size:13px}.upload-box input{margin-top:8px}.upload-box img{width:100%;border-radius:10px;margin-top:8px;display:none}
+  .btn-popup{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:8px}.btn-cek-status{background:linear-gradient(90deg,#7b2ff7,#ff00cc);color:#fff}.btn-sudah{background:#25D366;color:#fff}.btn-batal{background:#ff4444;color:#fff}
+</style>
+</head>
+<body class="mode-3d">
+<div id="home">
+  <div class="header"><div class="top"><div class="logo">F</div><div class="title"><b>FINZ STORE</b><span>● AUTO INSTANT 24/7 - 4 GAME AKTIF!</span></div><div class="rgb">✦ RGB</div></div>
+  <div class="search">🔍 <input id="cari" placeholder="Cari game... ML, FF, PUBG, Genshin..." oninput="filterGame()"></div></div>
+  <div class="tabs"><div class="tab active" onclick="filterTab('semua',this)">SEMUA</div><div class="tab" onclick="filterTab('mlbb',this)">MLBB</div><div class="tab" onclick="filterTab('ff',this)">FREE FIRE</div><div class="tab" onclick="filterTab('pubg',this)">PUBG</div><div class="tab" onclick="filterTab('genshin',this)">GENSHIN</div></div>
+  <div class="section"><div class="sec-head"><b>🔥 Populer</b><span class="count">4 Game Aktif</span></div><div class="grid">
+    <div class="card" data-cat="mlbb" data-name="mobile legends" onclick="bukaGame('mlbb')"><div class="card-img"><img src="mlbb.jpg"><span class="terjual">● 12rb Terjual</span></div><div class="card-body"><b>MOBILE LEGENDS</b><p>Top Up Diamond MLBB • Cek ID + Zone</p><div class="price-row"><div><small>MULAI DARI</small><strong>Rp 21.000</strong></div><div class="arrow">→</div></div></div></div>
+    <div class="card" data-cat="ff" data-name="free fire" onclick="bukaGame('ff')"><div class="card-img"><img src="ff.jpg"><span class="terjual">● 18rb Terjual</span></div><div class="card-body"><b>FREE FIRE</b><p>Top Up Diamond FF • Cek ID</p><div class="price-row"><div><small>MULAI DARI</small><strong>Rp 1.000</strong></div><div class="arrow">→</div></div></div></div>
+    <div class="card" data-cat="pubg" data-name="pubg" onclick="bukaGame('pubg')"><div class="card-img"><img src="pubg.jpg"><span class="terjual">● 8rb Terjual</span></div><div class="card-body"><b>PUBG MOBILE</b><p>Top Up UC PUBG • Cek ID</p><div class="price-row"><div><small>MULAI DARI</small><strong>Rp 15.000</strong></div><div class="arrow">→</div></div></div></div>
+    <div class="card" data-cat="genshin" data-name="genshin" onclick="bukaGame('genshin')"><div class="card-img"><img src="genshin.jpg"><span class="terjual">● 5rb Terjual</span></div><div class="card-body"><b>GENSHIN IMPACT</b><p>Top Up Genesis Crystal • Cek UID + Server</p><div class="price-row"><div><small>MULAI DARI</small><strong>Rp 15.000</strong></div><div class="arrow">→</div></div></div></div>
+  </div></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<!-- DETAIL - 1 HALAMAN BUAT SEMUA GAME! FORM NYA OTOMATIS GANTI! -->
+<div id="detailGame" class="detail">
+  <div class="detail-top"><span class="back" onclick="tutupGame()">← Kembali</span><div class="banner"><img id="detailImg" src="ff.jpg"></div></div>
+  <div class="rating">⭐ <b>4.9</b> | <span id="detailTerjual">18rb Terjual</span> • <span id="detailDesc">Top Up Diamond Free Fire</span></div>
+  <div class="form-box">
+    <label id="labelID">🆔 ID GAME</label>
+    <div class="row-id"><input type="number" id="uid" placeholder="Contoh: 10458618786"><button class="btn-cek" onclick="cekNama()">🔍 CEK NAMA</button></div>
+    <!-- INPUT ZONE - CUMA MUNCUL BUAT ML! -->
+    <div id="boxZone" style="display:none">
+      <label>🌍 ZONE ID (Angka di dalam kurung)</label>
+      <input class="wa-input" id="zoneInput" type="number" placeholder="Contoh: 1234">
+      <div class="hint">Liat di profil ML lu! Contoh: <b>12345678 (1234)</b> → ID nya 12345678, Zone nya 1234!</div>
+    </div>
+    <!-- INPUT SERVER - CUMA MUNCUL BUAT GENSHIN! -->
+    <div id="boxServer" style="display:none">
+      <label>🌍 SERVER GENSHIN</label>
+      <select class="select-server" id="serverInput">
+        <option value="Asia">Asia</option>
+        <option value="America">America</option>
+        <option value="Europe">Europe</option>
+        <option value="TW-HK-MO">TW-HK-MO</option>
+      </select>
+      <div class="hint">UID Genshin selalu diawali angka: <b>8 = Asia, 6 = America, 7 = Europe, 9 = TW-HK-MO</b></div>
+    </div>
+    <div class="loading" id="loading">⏳ Lagi ngecek pake API Key...</div><div id="hasil"></div>
+    <label style="margin-top:14px">📱 NOMOR WA KAMU</label><input class="wa-input" id="waPembeli" type="number" placeholder="085735736985" value="085735736985">
+  </div>
+  <div class="nominal-box"><h3 id="judulNominal">💎 PILIH NOMINAL</h3><div id="listNominal"></div></div>
+  <div class="bayar-box"><h3>💳 PILIH PEMBAYARAN</h3><div class="bayar-grid"><div class="pay aktif" onclick="pilihBayar('QRIS',this)">📱 QRIS</div><div class="pay" onclick="pilihBayar('DANA',this)">💙 DANA</div><div class="pay" onclick="pilihBayar('OVO',this)">💜 OVO</div><div class="pay" onclick="pilihBayar('GoPay',this)">💚 GoPay</div><div class="pay" onclick="pilihBayar('ShopeePay',this)">🧡 ShopeePay</div><div class="pay" onclick="pilihBayar('Bank',this)">🏦 Bank</div></div></div>
+  <div class="ringkasan"><div class="row"><span>Game</span><b id="sumGame">FREE FIRE</b></div><div class="row"><span>Akun</span><b id="sumAkun" style="color:#ffcc00">- Belum dicek -</b></div><div class="row"><span>ID Game</span><b id="sumID">-</b></div><div class="row"><span>Nominal</span><b id="sumNominal">-</b></div><div class="row"><span>Bayar Via</span><b id="sumBayar">QRIS</b></div><div class="total"><span>Total Bayar</span><strong id="sumTotal">Rp 0</strong></div><div class="no-admin">✅ Tanpa Biaya Admin • Bayar Pas Sesuai Harga</div></div>
+  <button class="btn-beli" id="btnBeli" onclick="beli()">🔒 CEK NAMA AKUN DULU BARU BISA BELI</button><button class="btn-cek-order" onclick="cekOrderSaya()">🔍 CEK STATUS ORDER SAYA (FINZ-xxxx)</button>
+</div>
+
+<div id="popupBayar" class="popup"><div class="popup-card"><h2>💳 Pembayaran</h2><div class="order-box">Order: <span id="orderID">FINZ-8887</span></div><div class="timer">⏰ Sisa Waktu: <span id="timer">09:49</span></div><div class="status"><span id="statusBayar">● BELUM BAYAR</span></div><div class="detail-order"><div class="row"><span>Produk</span><b id="popProduk">-</b></div><div class="row"><span>Akun</span><b id="popAkun" style="color:#00a344">-</b></div><div class="row"><span>ID Game</span><b id="popID">-</b></div><div class="row"><span>Bayar Via</span><b id="popBayar">QRIS</b></div><div class="row"><span>Total</span><b class="total" id="popTotal">Rp 0</b></div></div><div id="qrisArea" class="qris-box"><b>Scan QRIS Ini</b><br><img id="qrisImg" src=""><p id="qrisText">FINZ STORE - 085735736985</p><p style="font-size:11px">Buka DANA / OVO / GoPay / ShopeePay / M-Banking, scan QR di atas, bayar pas!</p></div><div id="nonQrisArea" class="manual" style="display:none">Transfer Manual Ke:<br><b id="nonQrisNomor">085735736985</b><br><span>a.n FINZ STORE - <span id="nonQrisLabel">DANA</span></span></div><div class="manual">Transfer Manual Ke:<br><b>085735736985</b><br><span>a.n FINZ STORE</span></div><div class="upload-box"><b>📸 Upload Bukti Transfer (Wajib!)</b><br><input type="file" id="buktiFile" accept="image/*" onchange="previewBukti(event)"><div id="buktiStatus" style="color:#d50000;font-size:13px;margin-top:6px">❌ Belum ada bukti!</div><img id="buktiPreview"></div><button class="btn-popup btn-cek-status" onclick="cekStatus()">🔄 CEK STATUS PEMBAYARAN</button><button class="btn-popup btn-sudah" onclick="sudahBayar()">✅ SAYA SUDAH BAYAR</button><button class="btn-popup btn-batal" onclick="batalkanPembayaran()">❌ BATALKAN PEMBAYARAN</button></div></div>
+
+<script>
+// ===== 1 API KEY BUAT SEMUA GAME! =====
+const API_KEY = "pk_live_5BdIBmUjgTBPNLyTuIvzcSDIgdDdh3OL";
+const NOMOR_TOKO = "085735736985";
+const NAMA_TOKO = "FINZ STORE";
+const QRIS_IMAGE = "";
+const QRIS_STRING = "FINZSTORE-" + NOMOR_TOKO;
+
+// ===== DATA SEMUA GAME + SLUG API NYA! =====
+const GAMES = {
+  ff: { nama: "FREE FIRE", slug: "free-fire-global", img: "ff.jpg", terjual: "18rb Terjual", desc: "Top Up Diamond Free Fire", mataUang: "Diamond", butuhZone: false, butuhServer: false,
+    produk: [
+      { nama: "5 Diamond", harga: 1000, coret: 1500, hemat: 500 },
+      { nama: "12 Diamond", harga: 2000, coret: 2500, hemat: 500 },
+      { nama: "25 Diamond", harga: 4000, coret: 5000, hemat: 1000 },
+      { nama: "50 Diamond", harga: 7500, coret: 8000, hemat: 500 },
+      { nama: "70 Diamond", harga: 9500, coret: 12000, hemat: 2500 },
+      { nama: "140 Diamond", harga: 19000, coret: 23000, hemat: 4000 },
+      { nama: "355 Diamond", harga: 48000, coret: 55000, hemat: 7000 },
+      { nama: "720 Diamond", harga: 96000, coret: 110000, hemat: 14000 },
+      { nama: "1440 Diamond", harga: 190000, coret: 210000, hemat: 20000 },
+      { nama: "Membership Mingguan", harga: 28000, coret: 32000, hemat: 4000 },
+    ]},
+  mlbb: { nama: "MOBILE LEGENDS", slug: "mobile-legends", img: "mlbb.jpg", terjual: "12rb Terjual", desc: "Top Up Diamond Mobile Legends", mataUang: "Diamond", butuhZone: true, butuhServer: false,
+    produk: [
+      { nama: "5 Diamond", harga: 2000, coret: 3000, hemat: 1000 },
+      { nama: "11 Diamond", harga: 3500, coret: 4500, hemat: 1000 },
+      { nama: "27 Diamond", harga: 8000, coret: 9500, hemat: 1500 },
+      { nama: "51 Diamond", harga: 15000, coret: 17500, hemat: 2500 },
+      { nama: "86 Diamond", harga: 21000, coret: 25000, hemat: 4000 },
+      { nama: "172 Diamond", harga: 42000, coret: 50000, hemat: 8000 },
+      { nama: "257 Diamond", harga: 63000, coret: 72000, hemat: 9000 },
+      { nama: "344 Diamond", harga: 84000, coret: 95000, hemat: 11000 },
+      { nama: "514 Diamond", harga: 125000, coret: 140000, hemat: 15000 },
+      { nama: "Starlight Member", harga: 150000, coret: 165000, hemat: 15000 },
+    ]},
+  pubg: { nama: "PUBG MOBILE", slug: "pubg-mobile", img: "pubg.jpg", terjual: "8rb Terjual", desc: "Top Up UC PUBG Mobile", mataUang: "UC", butuhZone: false, butuhServer: false,
+    produk: [
+      { nama: "60 UC", harga: 15000, coret: 18000, hemat: 3000 },
+      { nama: "120 UC", harga: 30000, coret: 35000, hemat: 5000 },
+      { nama: "180 UC", harga: 45000, coret: 52000, hemat: 7000 },
+      { nama: "325 UC", harga: 75000, coret: 85000, hemat: 10000 },
+      { nama: "385 UC", harga: 90000, coret: 100000, hemat: 10000 },
+      { nama: "660 UC", harga: 150000, coret: 165000, hemat: 15000 },
+      { nama: "720 UC", harga: 165000, coret: 180000, hemat: 15000 },
+      { nama: "1800 UC", harga: 375000, coret: 400000, hemat: 25000 },
+      { nama: "3850 UC", harga: 750000, coret: 800000, hemat: 50000 },
+      { nama: "8100 UC", harga: 1500000, coret: 1600000, hemat: 100000 },
+    ]},
+  genshin: { nama: "GENSHIN IMPACT", slug: "genshin-impact", img: "genshin.jpg", terjual: "5rb Terjual", desc: "Top Up Genesis Crystal Genshin", mataUang: "Genesis Crystal", butuhZone: false, butuhServer: true,
+    produk: [
+      { nama: "60 Genesis Crystal", harga: 15000, coret: 18000, hemat: 3000 },
+      { nama: "300+30 Genesis", harga: 75000, coret: 85000, hemat: 10000 },
+      { nama: "980+110 Genesis", harga: 230000, coret: 250000, hemat: 20000 },
+      { nama: "1980+260 Genesis", harga: 460000, coret: 490000, hemat: 30000 },
+      { nama: "3280+600 Genesis", harga: 760000, coret: 800000, hemat: 40000 },
+      { nama: "6480+1600 Genesis", harga: 1500000, coret: 1600000, hemat: 100000 },
+      { nama: "Blessing of Welkin Moon", harga: 75000, coret: 85000, hemat: 10000 },
+    ]},
+};
+
+let gameAktif = "ff";
+let namaAkun = ""; let produkDipilih = null; let bayarDipilih = "QRIS"; let sudahCek = false; let adaBukti = false; let buktiBase64 = ""; let timerInterval=null; let sisaDetik=589; let orderID=""; let currentOrderID="";
+
+// ===== SINKRON KE ADMIN + RGB - 3 FILE PISAH TAPI NYAMBUNG (HARUS DI-HOSTING!) =====
+let ch = null; try{ ch = new BroadcastChannel('FINZ_SYNC'); }catch(e){}
+function kirimPesan(data){ try{ if(ch) ch.postMessage(data); }catch(e){} localStorage.setItem('FINZ_SYNC_LAST', JSON.stringify({...data, t: Date.now()})); }
+function terapkanRGB(d){
+  if(d.tebal !== undefined) document.documentElement.style.setProperty('--rgb-tebal', d.tebal+'px');
+  if(d.cepat !== undefined) document.documentElement.style.setProperty('--rgb-cepat', d.cepat+'s');
+  if(d.rgbOn !== undefined) document.documentElement.style.setProperty('--rgb-on', d.rgbOn ? 1 : 0);
+  if(d.mode3D !== undefined) document.body.classList.toggle('mode-3d', d.mode3D);
+}
+if(ch){ ch.onmessage = (e)=>{ const d = e.data; if(d.type === 'RGB') terapkanRGB(d); }; }
+window.addEventListener('storage', (e)=>{ if(e.key && e.key.startsWith('FINZ_RGB')) loadRGB(); });
+function loadRGB(){
+  const t = localStorage.getItem('FINZ_RGB_TEBAL'); if(t) document.documentElement.style.setProperty('--rgb-tebal', t+'px');
+  const c = localStorage.getItem('FINZ_RGB_CEPAT'); if(c) document.documentElement.style.setProperty('--rgb-cepat', c+'s');
+  const o = localStorage.getItem('FINZ_RGB_ON'); if(o) document.documentElement.style.setProperty('--rgb-on', o === 'ON' ? 1 : 0);
+  const m = localStorage.getItem('FINZ_3D'); if(m) document.body.classList.toggle('mode-3d', m === 'ON');
+}
+loadRGB(); setInterval(loadRGB, 2000);
+
+function showToast(teks){ const t = document.getElementById('toast'); t.textContent = teks; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(()=> t.style.display='none', 2000); }
+function filterTab(cat,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.querySelectorAll('.card').forEach(c=>{ c.style.display=(cat==='semua'||c.dataset.cat===cat)?'block':'none'; }); }
+function filterGame(){ const q=document.getElementById('cari').value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{ c.style.display=c.dataset.name.includes(q)?'block':'none'; }); }
+
+// ===== BUKA GAME - FORM OTOMATIS GANTI SESUAI GAME! =====
+function bukaGame(gameKey){
+  gameAktif = gameKey;
+  const g = GAMES[gameKey];
+  document.getElementById('home').style.display='none';
+  document.getElementById('detailGame').style.display='block';
+  document.getElementById('detailImg').src = g.img;
+  document.getElementById('detailTerjual').textContent = g.terjual;
+  document.getElementById('detailDesc').textContent = g.desc;
+  document.getElementById('judulNominal').textContent = "💎 PILIH NOMINAL - " + g.nama;
+  document.getElementById('sumGame').textContent = g.nama;
+  // Reset form
+  document.getElementById('uid').value = "";
+  document.getElementById('zoneInput').value = "";
+  document.getElementById('hasil').style.display = "none";
+  document.getElementById('loading').style.display = "none";
+  sudahCek = false; namaAkun = "";
+  const btn = document.getElementById('btnBeli'); btn.classList.remove('aktif'); btn.textContent = "🔒 CEK NAMA AKUN DULU BARU BISA BELI";
+  // Form sesuai game!
+  if(gameKey === 'mlbb'){
+    document.getElementById('labelID').textContent = "🆔 ID MLBB";
+    document.getElementById('uid').placeholder = "Contoh: 12345678";
+    document.getElementById('boxZone').style.display = 'block';
+    document.getElementById('boxServer').style.display = 'none';
+  } else if(gameKey === 'genshin'){
+    document.getElementById('labelID').textContent = "🆔 UID GENSHIN";
+    document.getElementById('uid').placeholder = "Contoh: 812345678";
+    document.getElementById('boxZone').style.display = 'none';
+    document.getElementById('boxServer').style.display = 'block';
+  } else if(gameKey === 'pubg'){
+    document.getElementById('labelID').textContent = "🆔 ID PUBG MOBILE";
+    document.getElementById('uid').placeholder = "Contoh: 5123456789";
+    document.getElementById('boxZone').style.display = 'none';
+    document.getElementById('boxServer').style.display = 'none';
+  } else {
+    document.getElementById('labelID').textContent = "🆔 ID FREE FIRE";
+    document.getElementById('uid').placeholder = "Contoh: 10458618786";
+    document.getElementById('boxZone').style.display = 'none';
+    document.getElementById('boxServer').style.display = 'none';
+  }
+  produkDipilih = g.produk[0];
+  renderNominal();
+  window.scrollTo(0,0);
+}
+function tutupGame(){ document.getElementById('home').style.display='block'; document.getElementById('detailGame').style.display='none'; }
+function renderNominal(){
+  const g = GAMES[gameAktif];
+  const list=document.getElementById('listNominal'); list.innerHTML="";
+  g.produk.forEach((p,i)=>{ const el=document.createElement('div'); el.className="nom-item"+(i===0?" aktif":""); el.innerHTML=`<div><b>${p.nama}</b><small>Rp ${p.coret.toLocaleString('id-ID')}</small></div><div class="hrg"><strong>Rp ${p.harga.toLocaleString('id-ID')}</strong><br><span class="hemat">HEMAT Rp ${p.hemat.toLocaleString('id-ID')}</span></div>`; el.onclick=()=>{ document.querySelectorAll('.nom-item').forEach(e=>e.classList.remove('aktif')); el.classList.add('aktif'); produkDipilih=p; updateRingkasan(); }; list.appendChild(el); }); updateRingkasan();
+}
+function pilihBayar(nama,el){ document.querySelectorAll('.pay').forEach(e=>e.classList.remove('aktif')); el.classList.add('aktif'); bayarDipilih=nama; updateRingkasan(); }
+function updateRingkasan(){
+  const g = GAMES[gameAktif];
+  document.getElementById('sumNominal').textContent = produkDipilih ? produkDipilih.nama : "-";
+  document.getElementById('sumBayar').textContent = bayarDipilih;
+  document.getElementById('sumTotal').textContent = "Rp " + (produkDipilih ? produkDipilih.harga.toLocaleString('id-ID') : "0");
+  let idText = document.getElementById('uid').value.trim() || "-";
+  if(gameAktif === 'mlbb' && document.getElementById('zoneInput').value.trim()) idText += " (" + document.getElementById('zoneInput').value.trim() + ")";
+  if(gameAktif === 'genshin') idText += " - " + document.getElementById('serverInput').value;
+  document.getElementById('sumID').textContent = idText;
+  document.getElementById('sumAkun').textContent = sudahCek ? namaAkun : "- Belum dicek -";
+  document.getElementById('sumGame').textContent = g.nama;
+}
+
+// ===== CEK NAMA - 1 KEY BUAT SEMUA GAME! =====
+async function cekNama(){
+  const g = GAMES[gameAktif];
+  const uid=document.getElementById('uid').value.trim();
+  const zone=document.getElementById('zoneInput').value.trim();
+  const server=document.getElementById('serverInput').value;
+  const hasil=document.getElementById('hasil'); const loading=document.getElementById('loading');
+  if(!uid){ alert("Isi ID nya dulu Bro!"); return; }
+  if(gameAktif === 'mlbb' && !zone){ alert("Isi ZONE ID nya juga Bro! Contoh: 12345678 (1234)"); return; }
+  if(API_KEY.includes("TEMPEL_KEY_LU_DISINI")){ alert("API Key nya belum ditempel Bro! Tempel yang pk_live_ lu di toko.html!"); return; }
+  loading.style.display="block"; hasil.style.display="none";
+  // Bangun URL sesuai game!
+  let url = `https://gate.volsever.com/proxy/api/game/${g.slug}?id=${uid}`;
+  if(gameAktif === 'mlbb') url += `&zone=${zone}`;
+  if(gameAktif === 'genshin') url += `&zone=${server}`;
+  try{
+    const res=await fetch(url,{headers:{"X-API-Key":API_KEY}});
+    const data=await res.json(); loading.style.display="none";
+    const nama=data?.data?.username||data?.data?.nickname||data?.username;
+    if(data.status===true&&nama){
+      namaAkun=nama; sudahCek=true; hasil.style.display="block"; hasil.style.background="#e8f5e9"; hasil.style.border="1px solid #00c853";
+      hasil.innerHTML=`✅ <b>ID DITEMUKAN!</b><br>👤 <b style="font-size:16px">${nama}</b><br><span style="color:#666">🎮 ${g.nama} • 🆔 ${uid}${gameAktif==='mlbb'?' ('+zone+')':''}${gameAktif==='genshin'?' • 🌍 '+server:''} • 🌍 ${data.data.region||data.data.server||"ID"}</span>`;
+      const btn=document.getElementById('btnBeli'); btn.classList.add('aktif'); btn.textContent="🛒 BELI SEKARANG - BAYAR DI WEBSITE"; updateRingkasan();
+    } else {
+      hasil.style.display="block"; hasil.style.background="#fff0f0"; hasil.innerHTML=`❌ <b>ID TIDAK DITEMUKAN!</b> ${data.message||"Cek ID / Zone / Server nya!"}`;
+    }
+  }catch(e){ loading.style.display="none"; hasil.style.display="block"; hasil.innerHTML=`⚠️ GAGAL! ${e.message}`; }
+}
+
+function saveOrder(order){ localStorage.setItem("FINZ_" + order.id, JSON.stringify(order)); kirimPesan({type:'ORDER_BARU', order: order}); }
+function beli(){
+  if(!sudahCek){ alert("Cek nama akun dulu Bro!"); return; }
+  const g = GAMES[gameAktif];
+  const uid=document.getElementById('uid').value.trim();
+  const zone=document.getElementById('zoneInput').value.trim();
+  const server=document.getElementById('serverInput').value;
+  orderID="FINZ-"+Math.floor(1000+Math.random()*9000); currentOrderID=orderID;
+  let idLengkap = uid;
+  if(gameAktif === 'mlbb') idLengkap += " (" + zone + ")";
+  if(gameAktif === 'genshin') idLengkap += " - " + server;
+  document.getElementById('orderID').textContent=orderID;
+  document.getElementById('popProduk').textContent=g.nama+" - "+produkDipilih.nama;
+  document.getElementById('popAkun').textContent=namaAkun;
+  document.getElementById('popID').textContent=idLengkap;
+  document.getElementById('popBayar').textContent=bayarDipilih;
+  document.getElementById('popTotal').textContent="Rp "+produkDipilih.harga.toLocaleString('id-ID');
+  document.getElementById('statusBayar').textContent="● BELUM BAYAR"; document.getElementById('statusBayar').className="";
+  const qrisArea=document.getElementById('qrisArea'); const nonQrisArea=document.getElementById('nonQrisArea');
+  if(bayarDipilih==="QRIS"){
+    qrisArea.style.display="block"; nonQrisArea.style.display="none";
+    if(QRIS_IMAGE){ document.getElementById('qrisImg').src=QRIS_IMAGE; }
+    else{ document.getElementById('qrisImg').src=`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(QRIS_STRING+"|NOMINAL:"+produkDipilih.harga+"|ORDER:"+orderID)}`; }
+    document.getElementById('qrisText').textContent=NAMA_TOKO+" - "+NOMOR_TOKO;
+  }else{ qrisArea.style.display="none"; nonQrisArea.style.display="block"; document.getElementById('nonQrisNomor').textContent=NOMOR_TOKO; document.getElementById('nonQrisLabel').textContent=bayarDipilih; }
+  adaBukti=false; buktiBase64=""; document.getElementById('buktiFile').value=""; document.getElementById('buktiPreview').style.display="none";
+  document.getElementById('buktiStatus').textContent="❌ Belum ada bukti!"; document.getElementById('buktiStatus').style.color="#d50000";
+  sisaDetik=589; startTimer();
+  saveOrder({id:orderID, produk:g.nama+" - "+produkDipilih.nama, akun:namaAkun, uid:idLengkap, total:produkDipilih.harga, bayar:bayarDipilih, wa:document.getElementById('waPembeli').value.trim(), waktu:new Date().toLocaleString('id-ID'), status:"BELUM BAYAR", bukti:"", game: gameAktif});
+  document.getElementById('popupBayar').style.display="block"; document.body.style.overflow="hidden";
+}
+function startTimer(){ clearInterval(timerInterval); timerInterval=setInterval(()=>{ sisaDetik--; const m=Math.floor(sisaDetik/60).toString().padStart(2,'0'); const s=(sisaDetik%60).toString().padStart(2,'0'); document.getElementById('timer').textContent=m+":"+s; if(sisaDetik<=0){ clearInterval(timerInterval); alert("Waktu habis! Order "+orderID+" dibatalkan!"); tutupPopup(); } },1000); }
+function previewBukti(e){ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=(ev)=>{ buktiBase64=ev.target.result; const img=document.getElementById('buktiPreview'); img.src=buktiBase64; img.style.display="block"; }; reader.readAsDataURL(file); adaBukti=true; document.getElementById('buktiStatus').textContent="✅ Bukti udah diupload! Tinggal klik SAYA SUDAH BAYAR!"; document.getElementById('buktiStatus').style.color="#00a344"; }
+function cekStatus(){ const data=JSON.parse(localStorage.getItem("FINZ_"+currentOrderID)||"{}"); const st=document.getElementById('statusBayar'); if(!data.id){ alert("Order gak ketemu!"); return; } if(data.status==="LUNAS"){ st.textContent="● ✅ LUNAS - DIAMOND DIKIRIM!"; st.className="lunas"; alert("🎉 Order "+currentOrderID+" UDAH LUNAS! Admin udah konfirmasi!"); } else if(data.status==="MENUNGGU KONFIRMASI"){ st.textContent="● ⏳ MENUNGGU KONFIRMASI"; st.className="menunggu"; alert("Order "+currentOrderID+" lagi dicek admin! Tunggu 1-5 menit ya!"); } else if(data.status==="DITOLAK"){ st.textContent="● ❌ DITOLAK"; alert("Maaf, order "+currentOrderID+" DITOLAK admin!"); } else{ st.textContent="● BELUM BAYAR"; alert("Order "+currentOrderID+" masih BELUM BAYAR!"); } }
+function sudahBayar(){ if(!adaBukti){ alert("Upload bukti transfer dulu Bro! Wajib!"); return; } const old=JSON.parse(localStorage.getItem("FINZ_"+currentOrderID)||"{}"); old.status="MENUNGGU KONFIRMASI"; old.bukti=buktiBase64; localStorage.setItem("FINZ_"+currentOrderID, JSON.stringify(old)); kirimPesan({type:'ORDER_UPDATE', order: old}); const st=document.getElementById('statusBayar'); st.textContent="● ⏳ MENUNGGU KONFIRMASI"; st.className="menunggu"; alert("✅ BERHASIL! Order "+currentOrderID+" udah lu bayar! Tunggu admin konfirmasi!"); }
+function tutupPopup(){ document.getElementById('popupBayar').style.display="none"; document.body.style.overflow="auto"; clearInterval(timerInterval); }
+function batalkanPembayaran(){ if(!confirm("Yakin mau BATALKAN pembayaran?\n\nOrder "+currentOrderID+" bakal dihapus!")) return; localStorage.removeItem("FINZ_"+currentOrderID); kirimPesan({type:'ORDER_HAPUS', id: currentOrderID}); clearInterval(timerInterval); document.getElementById('popupBayar').style.display="none"; document.body.style.overflow="auto"; alert("❌ Pembayaran dibatalkan! Order "+currentOrderID+" udah dihapus!"); }
+function cekOrderSaya(){ const id=prompt("Masukkan Order ID lu! Contoh: FINZ-8887"); if(!id) return; const data=JSON.parse(localStorage.getItem("FINZ_"+id.toUpperCase().trim())||"null"); if(!data){ alert("Order "+id+" gak ketemu di HP ini!"); return; } currentOrderID=data.id; orderID=data.id; alert(`Order: ${data.id}\nProduk: ${data.produk}\nAkun: ${data.akun} (${data.uid})\nTotal: Rp ${data.total.toLocaleString('id-ID')}\nStatus: ${data.status}`); }
+document.getElementById('uid').addEventListener('input', ()=>{ updateRingkasan(); });
+document.getElementById('zoneInput').addEventListener('input', ()=>{ updateRingkasan(); });
+document.getElementById('serverInput').addEventListener('change', ()=>{ updateRingkasan(); });
+</script>
+</body>
+</html>
